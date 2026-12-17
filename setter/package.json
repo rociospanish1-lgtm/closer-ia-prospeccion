@@ -1,0 +1,7 @@
+{
+  "name": "setter-ia",
+  "version": "1.0.0",
+  "description": "Setter IA de Agencia de Agentes IA: cualifica clínicas de estética y las lleva a demo o llamada",
+  "private": true,
+  "engines": { "node": ">=18" }
+}

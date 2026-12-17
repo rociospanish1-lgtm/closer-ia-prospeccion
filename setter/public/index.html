@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Setter IA · Pruebas</title>
+<style>
+  :root { --bg:#F2F1EE; --ink:#2E2A30; --gold:#B8925A; --card:#fff; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: system-ui, sans-serif; background:var(--bg); color:var(--ink); display:flex; flex-direction:column; height:100vh; }
+  header { padding:14px 18px; border-bottom:2px solid var(--gold); font-weight:600; }
+  header small { display:block; font-weight:400; opacity:.7; }
+  #log { flex:1; overflow-y:auto; padding:16px; display:flex; flex-direction:column; gap:10px; }
+  .m { max-width:82%; padding:10px 14px; border-radius:14px; background:var(--card); line-height:1.4; white-space:pre-wrap; }
+  .u { align-self:flex-end; background:var(--ink); color:#fff; }
+  form { display:flex; gap:8px; padding:12px; border-top:1px solid #ddd; }
+  input { flex:1; padding:12px; border:1px solid #ccc; border-radius:10px; font-size:16px; }
+  button { padding:0 18px; border:0; border-radius:10px; background:var(--gold); color:#fff; font-weight:600; }
+</style>
+</head>
+<body>
+<header>Setter IA<small>Pantalla de pruebas: haz tú de dueña de clínica</small></header>
+<div id="log"></div>
+<form id="f"><input id="t" placeholder="Escribe como la clínica…" autocomplete="off"><button>Enviar</button></form>
+<script>
+  const log = document.getElementById("log"), f = document.getElementById("f"), t = document.getElementById("t");
+  const messages = [];
+  function add(role, text) {
+    const d = document.createElement("div");
+    d.className = "m " + (role === "user" ? "u" : "");
+    d.textContent = text; log.appendChild(d); log.scrollTop = log.scrollHeight;
+  }
+  f.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const text = t.value.trim(); if (!text) return;
+    t.value = ""; add("user", text); messages.push({ role: "user", content: text });
+    try {
+      const r = await fetch("/api/chat", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ messages }) });
+      const d = await r.json();
+      const reply = d.reply || d.error || "Error";
+      messages.push({ role: "assistant", content: reply }); add("assistant", reply);
+      if (d.handoff) add("assistant", "✅ Traspaso a Rocío enviado (solo lo ves tú en pruebas).");
+    } catch { add("assistant", "No se pudo conectar con el agente."); }
+  });
+</script>
+</body>
+</html>
