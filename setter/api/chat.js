@@ -10,7 +10,7 @@ const SYSTEM_PROMPT = fs.readFileSync(
   "utf8"
 );
 
-const MODEL = process.env.GEMINI_MODEL || "gemini-2.5-flash";
+const MODEL = process.env.GEMINI_MODEL || "gemini-3.5-flash-lite";
 const MAX_MESSAGES = 40;
 const MAX_CHARS = 2000;
 
